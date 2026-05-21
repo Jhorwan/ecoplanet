@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoPlanet - Productos Sostenibles</title>
+  <style>
+    :root {
+      --verde: #2e7d32;
+      --verde-oscuro: #1b5e20;
+    }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      background: #f8f9f5;
+      color: #2c3e2a;
+    }
+    header {
+      background: linear-gradient(var(--verde), var(--verde-oscuro));
+      color: white;
+      text-align: center;
+      padding: 2.5rem 1rem;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 3.2rem;
+    }
+    .hero {
+      text-align: center;
+      padding: 20px;
+      background: white;
+    }
+    .hero-video {
+      width: 100%;
+      max-width: 1000px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 25px;
+      padding: 40px 20px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    .product-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+    }
+    .product-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+    .product-info {
+      padding: 20px;
+    }
+    .precio {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--verde);
+      margin: 10px 0;
+    }
+    .detalles {
+      background: #f1f8e9;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 15px 0;
+      font-size: 0.98rem;
+    }
+    .btn-comprar {
+      background: var(--verde);
+      color: white;
+      padding: 14px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      width: 100%;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .btn-comprar:hover {
+      background: var(--verde-oscuro);
+    }
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--verde-oscuro);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🌿 EcoPlanet</h1>
+    <p style="font-size:1.4rem; margin:10px 0;">Productos que cuidan tu hogar y el planeta</p>
+    <p><strong>Sostenible • Natural • Consciente</strong></p>
+  </header>
+
+  <!-- Video del Catálogo -->
+  <div class="hero">
+    <h2>Conoce nuestro compromiso</h2>
+    <video class="hero-video" controls autoplay muted loop>
+      <source src="https://github.com/Jhorwan/ecoplanet/raw/main/video.mp4" type="video/mp4">
+      Tu navegador no soporta el video.
+    </video>
+  </div>
+
+  <h2 style="text-align:center; color:var(--verde); margin:40px 0 10px;">Nuestros Productos</h2>
+
+  <div class="product-grid">
+
+    <!-- Bolsa de Tela -->
+    <div class="product-card">
+      <img src="https://i.imgur.com/8zK5vL2.jpg" alt="Bolsa de tela">
+      <div class="product-info">
+        <h3>Bolsa de tela para compras</h3>
+        <div class="detalles">
+          Bolsa de algodón orgánico, resistente y reutilizable. Perfecta para tus compras diarias y reducir plásticos.
+        </div>
+        <div class="precio">$10.00</div>
+        <button class="btn-comprar" onclick="comprar('Bolsa de tela para compras', 10)">🛒 Comprar por WhatsApp</button>
+      </div>
+    </div>
+
+    <!-- Cepillo de Bambú -->
+    <div class="product-card">
+      <img src="https://i.imgur.com/5vJqL9k.jpg" alt="Cepillo de bambú">
+      <div class="product-info">
+        <h3>Cepillo de dientes de bambú</h3>
+        <div class="detalles">
+          Biodegradable con mango de bambú y cerdas de base vegetal. Ideal para toda la familia.
+        </div>
+        <div class="precio">$6.00</div>
+        <button class="btn-comprar" onclick="comprar('Cepillo de dientes de bambú', 6)">🛒 Comprar por WhatsApp</button>
+      </div>
+    </div>
+
+    <!-- Mochila Solar -->
+    <div class="product-card">
+      <img src="https://i.imgur.com/0zX9pLq.jpg" alt="Mochila Solar">
+      <div class="product-info">
+        <h3>Mochila Solar 10.000 mAh</h3>
+        <div class="detalles">
+          Panel solar integrado + batería. Carga tus dispositivos mientras caminas. Resistente al agua.
+        </div>
+        <div class="precio">$65.00</div>
+        <button class="btn-comprar" onclick="comprar('Mochila Solar', 65)">🛒 Comprar por WhatsApp</button>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p><strong>EcoPlanet</strong> — Pequeñas acciones, grandes cambios 🌍</p>
+    <p>📞 <strong>+1 829 680 0197</strong> | 📧 hola@ecoplanet.com</p>
+    <p>© 2026 EcoPlanet • Hecho con conciencia</p>
+  </footer>
+
+  <script>
+    function comprar(producto, precio) {
+      const mensaje = `Hola EcoPlanet! Quiero comprar: *${producto}* - $${precio}. ¿Está disponible?`;
+      window.open(`https://wa.me/18296800197?text=${encodeURIComponent(mensaje)}`, '_blank');
+    }
+  </script>
+
+</body>
+</html>
